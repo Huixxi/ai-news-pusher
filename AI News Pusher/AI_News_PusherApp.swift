@@ -10,9 +10,10 @@ import SwiftData
 
 @main
 struct AI_News_PusherApp: App {
+    private let newsService = NewsServiceFactory.make()
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            NewsArticle.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -25,7 +26,7 @@ struct AI_News_PusherApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            ContentView(service: newsService)
         }
         .modelContainer(sharedModelContainer)
     }
